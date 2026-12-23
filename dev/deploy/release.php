@@ -189,7 +189,7 @@ try {
         if (!$admins) { throw new RuntimeException('No administrator exists to update menus and the footer.'); }
         wp_set_current_user($admins[0]);
         flush_rewrite_rules();
-        foreach (array('hpv_migrate_product_root_urls', 'hpv_footer_heading_levels', 'hpv_seed_primary_classic_menu', 'hpv_apply_tarp_home') as $step) {
+        foreach (array('hpv_migrate_product_root_urls', 'hpv_footer_heading_levels', 'hpv_seed_primary_classic_menu', 'hpv_apply_tarp_home', 'hpv_publish_article_listing', 'hpv_add_home_article_dates', 'hpv_fix_article_times') as $step) {
             $result = $step();
             if (is_wp_error($result)) { throw new RuntimeException($result->get_error_message()); }
         }

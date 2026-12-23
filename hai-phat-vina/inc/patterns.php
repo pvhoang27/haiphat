@@ -123,6 +123,7 @@ function hpv_pattern_query($post_type, $per_page = 3, $columns = 3, $query_id = 
         hpv_pattern_block('core/post-title', array('level' => 3, 'isLink' => true)),
         hpv_pattern_block('core/post-excerpt', array('moreText' => '', 'excerptLength' => $is_product ? 22 : 28, 'showMoreOnNewLine' => false)),
     );
+    if ($post_type === 'post') { array_splice($card_children, 2, 0, array(hpv_pattern_block('core/post-date', array('format' => 'd/m/Y H:i')))); }
     if ($is_product) { $card_children[] = hpv_pattern_block('hpv/product-price'); }
     $card_children[] = hpv_pattern_block('core/read-more', array('content' => $is_product ? 'Xem sản phẩm' : 'Xem chi tiết', 'className' => 'hpv-text-link'));
     $template = hpv_pattern_block('core/post-template', array('className' => 'hpv-card-grid', 'layout' => array('type' => 'grid', 'columnCount' => $columns)), hpv_pattern_group($card_children, 'hpv-card'));

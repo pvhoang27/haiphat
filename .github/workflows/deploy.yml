@@ -70,6 +70,7 @@ jobs:
           docker compose -f dev/compose.yaml exec -T wordpress php /opt/hpv-checks/verify-design-sync-config.php
           docker compose -f dev/compose.yaml exec -T wordpress php /opt/hpv-checks/verify-customer-structure.php
           docker compose -f dev/compose.yaml exec -T wordpress php /opt/hpv-checks/verify-analytics.php
+          docker compose -f dev/compose.yaml exec -T wordpress php /opt/hpv-checks/verify-articles.php
       - name: Verify legacy upgrade, repeat deployment and automatic rollback
         run: bash dev/verify-deployment.sh
       - name: Stop disposable test services

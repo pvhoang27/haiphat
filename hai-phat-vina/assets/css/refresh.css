@@ -110,6 +110,7 @@ body .hpv-card .wp-block-post-terms { position: relative; z-index: 2; width: fit
 body .hpv-card .wp-block-post-excerpt { color: var(--hpv-body); font-size: 16px; line-height: 1.6; }
 body .hpv-card .wp-block-post-excerpt__excerpt { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 body .hpv-card .wp-block-post-excerpt__more-link { font-size: 16px; }
+body .hpv-card .wp-block-post-date { color: #4d6257; font-size: 15px; }
 body .hpv-card .hpv-price { margin-top: auto; padding-top: 14px; border: 0; color: var(--hpv-forest); font-size: 16px; font-weight: 700; }
 body .hpv-card .wp-block-read-more { margin-top: 12px; padding: 11px 16px; border: 1px solid var(--hpv-edge); border-radius: var(--hpv-radius); font-size: 16px; line-height: 1.5; text-align: center; transition: background-color .2s, color .2s, border-color .2s; }
 body .hpv-card:hover .wp-block-read-more { border-color: var(--hpv-forest); background: var(--hpv-forest); color: #fff; text-decoration: none; }
@@ -305,7 +306,7 @@ body .hpv-site-footer .hpv-footer-bottom { font-size: 15px; }
 /* ------------------------------------------------------------------
  * Tarpaulin design: type, folded corners, material colours, home page
  * ------------------------------------------------------------------ */
-body :is(.hpv-main, .hpv-contact-section) :is(h1, h2, .hpv-card .wp-block-post-title),
+body :is(.hpv-main, .hpv-contact-section, .hpv-related-articles) :is(h1, h2, .hpv-card .wp-block-post-title),
 body .hpv-contact-section .hpv-contact-layout > .wp-block-column:first-child > .hpv-kicker + p { font-family: var(--hpv-display); font-weight: 800; letter-spacing: -.03em; }
 body .hpv-section h2.wp-block-heading { font-size: clamp(30px, 4vw, 58px); font-weight: 800; line-height: 1.12; letter-spacing: -.035em; }
 body .hpv-form-panel h3.wp-block-heading { font-family: var(--hpv-display); font-weight: 800; }
@@ -518,3 +519,6 @@ body .hpv-product-single > .wp-block-post-content { margin-top: clamp(40px, 5vw,
   body :is(.hpv-swatch-section, .hpv-product-archive) .hpv-card .wp-block-post-title { font-size: 19px !important; }
   body :is(.hpv-swatch-section, .hpv-product-archive) .hpv-card .wp-block-post-excerpt { padding: 0 14px 30px; font-size: 15px; }
 }
+
+/* Articles below a product or catalogue. */
+body .hpv-related-articles h2.wp-block-heading { margin-bottom: 32px; }

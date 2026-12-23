@@ -99,6 +99,7 @@
   "templateParts": [
     { "name": "header", "title": "Đầu trang", "area": "header" },
     { "name": "footer", "title": "Chân trang", "area": "footer" },
-    { "name": "contact", "title": "Tư vấn và yêu cầu báo giá", "area": "uncategorized" }
+    { "name": "contact", "title": "Tư vấn và yêu cầu báo giá", "area": "uncategorized" },
+    { "name": "articles", "title": "Bài viết liên quan", "area": "uncategorized" }
   ]
 }
