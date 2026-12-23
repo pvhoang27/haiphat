@@ -41,7 +41,7 @@
             "title": "Kiến thức",
             "template": "default",
             "front_page": false,
-            "posts_page": false
+            "posts_page": true
         },
         {
             "file": "pages/51.html",
