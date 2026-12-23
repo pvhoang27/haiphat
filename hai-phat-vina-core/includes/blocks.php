@@ -6,6 +6,7 @@ function hpv_register_business_blocks() {
     $base = plugin_dir_url(dirname(__FILE__));
     wp_register_script('hpv-business-blocks', $base . 'assets/blocks.js', array('wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n'), HPV_CORE_VERSION, true);
     wp_localize_script('hpv-business-blocks', 'hpvBlockEditor', array('settingsUrl' => admin_url('admin.php?page=hpv-company')));
+    wp_register_script('hpv-calculator', $base . 'assets/calculator.js', array(), HPV_CORE_VERSION, true);
     $definitions = array(
         'company-info' => array('title' => 'Thông tin công ty', 'attributes' => array('layout' => array('type' => 'string', 'default' => 'contact', 'enum' => array('contact', 'footer', 'branches', 'footer-branches', 'bank', 'phone')))),
         'quote-form' => array('title' => 'Form yêu cầu báo giá', 'attributes' => array('variant' => array('type' => 'string', 'default' => 'compact'), 'needs' => array('type' => 'array', 'items' => array('type' => 'string')))),
@@ -13,6 +14,7 @@ function hpv_register_business_blocks() {
         'product-specs' => array('title' => 'Quy cách sản phẩm', 'uses_context' => array('postId', 'postType')),
         'floating-contact' => array('title' => 'Nút gọi điện và Zalo'),
         'article-toc' => array('title' => 'Mục lục bài viết'),
+        'tarp-calculator' => array('title' => 'Tính số mét bạt', 'view_script_handles' => array('hpv-calculator')),
     );
     foreach ($definitions as $slug => $args) {
         $args['attributes'] = isset($args['attributes']) ? $args['attributes'] : array();
@@ -105,7 +107,7 @@ function hpv_render_product_price($attributes, $content, $block) {
     if (!$id) { return ''; }
     $price = get_post_meta($id, '_hpv_price', true);
     $unit = get_post_meta($id, '_hpv_unit', true);
-    return '<p ' . get_block_wrapper_attributes(array('class' => 'hpv-price')) . '>' . esc_html($price ?: hpv_block_label($attributes, 'fallbackLabel', 'Liên hệ báo giá')) . ($price && $unit ? ' <small>/ ' . esc_html($unit) . '</small>' : '') . '</p>';
+    return '<p ' . get_block_wrapper_attributes(array('class' => $price ? 'hpv-price' : 'hpv-price hpv-price--ask')) . '>' . esc_html($price ?: hpv_block_label($attributes, 'fallbackLabel', 'Liên hệ báo giá')) . ($price && $unit ? ' <small>/ ' . esc_html($unit) . '</small>' : '') . '</p>';
 }
 
 function hpv_render_product_specs($attributes, $content, $block) {
@@ -127,4 +129,32 @@ function hpv_render_floating_contact($attributes) {
 
 function hpv_render_article_toc($attributes) {
     return '<aside ' . get_block_wrapper_attributes(array('class' => 'hpv-article-toc')) . ' data-article-toc hidden><details open><summary>' . esc_html(hpv_block_label($attributes, 'titleLabel', 'Trong bài viết này')) . '</summary><nav aria-label="Mục lục bài viết"></nav></details></aside>';
+}
+
+/**
+ * Metres of tarpaulin = area x 1.1 / roll width, the formula published on the
+ * Bạt xây dựng product page. The default answer is rendered without JavaScript.
+ */
+function hpv_render_tarp_calculator($attributes) {
+    $id = wp_unique_id('hpv-calc-');
+    ob_start();
+    ?>
+    <div <?php echo get_block_wrapper_attributes(array('class' => 'hpv-calc')); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes wrapper attributes. ?> data-hpv-calc>
+        <div class="hpv-calc-input">
+            <h2><?php echo esc_html(hpv_block_label($attributes, 'titleLabel', 'Cần bao nhiêu mét bạt?')); ?></h2>
+            <p><?php echo esc_html(hpv_block_label($attributes, 'introLabel', 'Nhập kích thước mặt bằng và khổ bạt. Kết quả đã cộng 10% cho mép chồng và cắt bỏ.')); ?></p>
+            <div class="hpv-calc-size">
+                <label for="<?php echo esc_attr($id); ?>-l">Chiều dài (m)</label><input id="<?php echo esc_attr($id); ?>-l" type="number" inputmode="decimal" min="0.5" max="500" step="any" value="15" autocomplete="off" data-calc="length">
+                <label for="<?php echo esc_attr($id); ?>-w">Chiều rộng (m)</label><input id="<?php echo esc_attr($id); ?>-w" type="number" inputmode="decimal" min="0.5" max="500" step="any" value="12" autocomplete="off" data-calc="width">
+            </div>
+            <fieldset><legend>Khổ bạt</legend><?php foreach (array(2, 4, 6, 8, 10) as $roll) : ?><label><input type="radio" name="<?php echo esc_attr($id); ?>-roll" value="<?php echo (int) $roll; ?>"<?php checked($roll, 4); ?>><span><?php echo (int) $roll; ?>m</span></label><?php endforeach; ?></fieldset>
+        </div>
+        <div class="hpv-calc-output">
+            <div class="hpv-calc-plan" aria-hidden="true"><div data-calc="plan"></div></div>
+            <div class="hpv-calc-result" aria-live="polite"><p><strong data-calc="metres">49,5m</strong> <span>bạt khổ <span data-calc="roll">4m</span></span></p><p data-calc="note">Mặt bằng 180m², vừa 1 cuộn 50m.</p></div>
+            <a class="hpv-calc-send" href="#contact" data-calc="send"><?php echo esc_html(hpv_block_label($attributes, 'sendLabel', 'Gửi kích thước này để báo giá')); ?></a>
+        </div>
+    </div>
+    <?php
+    return ob_get_clean();
 }

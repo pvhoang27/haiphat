@@ -131,4 +131,16 @@
       }
     });
   });
+
+  // Quick contact buttons must not cover the enquiry form while it is being filled in.
+  const dock = document.querySelector('.hpv-contact-dock');
+  const enquiryForms = document.querySelectorAll('.hpv-form-panel, .quote-form');
+  if (dock && enquiryForms.length && 'IntersectionObserver' in window) {
+    const visible = new Set();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target); });
+      dock.classList.toggle('is-tucked', visible.size > 0);
+    }, {rootMargin: '0px 0px -15% 0px'});
+    enquiryForms.forEach((form) => observer.observe(form));
+  }
 })();

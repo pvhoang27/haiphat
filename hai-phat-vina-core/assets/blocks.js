@@ -9,7 +9,8 @@
     'product-price': { title: 'Giá sản phẩm', icon: 'tag', description: 'Lấy giá từ Thông tin sản phẩm.', usesContext: ['postId', 'postType'] },
     'product-specs': { title: 'Quy cách sản phẩm', icon: 'list-view', description: 'Lấy quy cách, ứng dụng và bảo hành từ Thông tin sản phẩm.', usesContext: ['postId', 'postType'] },
     'floating-contact': { title: 'Nút gọi điện và Zalo', icon: 'phone', description: 'Liên kết hotline và Zalo lấy từ Thông tin công ty.' },
-    'article-toc': { title: 'Mục lục bài viết', icon: 'list-view', description: 'Tự tạo liên kết đến các tiêu đề H2/H3 khi bài viết có ít nhất hai mục.' }
+    'article-toc': { title: 'Mục lục bài viết', icon: 'list-view', description: 'Tự tạo liên kết đến các tiêu đề H2/H3 khi bài viết có ít nhất hai mục.' },
+    'tarp-calculator': { title: 'Tính số mét bạt', icon: 'calculator', description: 'Khách nhập kích thước để ước tính số mét bạt, rồi gửi thẳng vào form báo giá.' }
   };
   var copyFields = {
     'company-info': { phoneCaption: ['Chú thích hotline', 'Tư vấn & báo giá'], companyLabel: ['Nhãn doanh nghiệp', 'Doanh nghiệp'], taxLabel: ['Nhãn mã số thuế', 'Mã số thuế'], hotlineLabel: ['Nhãn điện thoại', 'Hotline'], emailLabel: ['Nhãn email', 'Email'], branchPrefix: ['Tên nhóm cơ sở', 'Cơ sở'], directionsLabel: ['Chữ liên kết bản đồ', 'Xem đường đi'], bankLabel: ['Nhãn ngân hàng', 'Ngân hàng'], ownerLabel: ['Nhãn chủ tài khoản', 'Chủ tài khoản'], accountLabel: ['Nhãn số tài khoản', 'Số tài khoản'], paymentNote: ['Ghi chú thanh toán', 'Vui lòng xác nhận thông tin thanh toán qua hotline trước khi chuyển khoản.'], zaloLabel: ['Chữ liên kết Zalo', 'Trao đổi qua Zalo'] },
@@ -17,7 +18,8 @@
     'product-price': { fallbackLabel: ['Chữ khi chưa có giá', 'Liên hệ báo giá'] },
     'product-specs': { materialLabel: ['Nhãn quy cách', 'Chất liệu / quy cách'], applicationLabel: ['Nhãn ứng dụng', 'Ứng dụng'], warrantyLabel: ['Nhãn bảo hành', 'Bảo hành'] },
     'floating-contact': { zaloLabel: ['Chữ nút Zalo', 'Chat Zalo'], phoneLabel: ['Chữ nút gọi ({phone} là số hotline)', 'Gọi {phone}'] },
-    'article-toc': { titleLabel: ['Tiêu đề mục lục', 'Trong bài viết này'] }
+    'article-toc': { titleLabel: ['Tiêu đề mục lục', 'Trong bài viết này'] },
+    'tarp-calculator': { titleLabel: ['Tiêu đề', 'Cần bao nhiêu mét bạt?'], introLabel: ['Mô tả', 'Nhập kích thước mặt bằng và khổ bạt. Kết quả đã cộng 10% cho mép chồng và cắt bỏ.'], sendLabel: ['Chữ trên nút gửi', 'Gửi kích thước này để báo giá'] }
   };
   Object.keys(specs).forEach(function (slug) {
     var spec = specs[slug];

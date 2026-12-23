@@ -36,6 +36,7 @@ jobs:
           node --check hai-phat-vina-core/assets/contact.js
           node --check hai-phat-vina-core/assets/tracking.js
           node --check hai-phat-vina-core/assets/report.js
+          node --check hai-phat-vina-core/assets/calculator.js
           bash -n dev/deploy/remote.sh
           bash -n dev/sync-design.sh
           python3 -m unittest discover -s dev/tests -p 'test_*.py'

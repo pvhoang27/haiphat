@@ -36,3 +36,7 @@ Prompt cuối cùng:
 Use case: photorealistic-natural. Asset type: landscape catalog application photo. Two large premium beige cantilever outdoor parasols over wooden cafe tables and wicker chairs on a neat tropical Vietnamese garden terrace, clearly visible offset charcoal metal support poles and concrete bases, lush plants and warm daylight. Thoughtful product composition making umbrella construction and octagonal canopies easy to see, realistic fabric texture, natural professional photography. No people, text, logos, watermarks or graphical overlays. Illustrative application, not a real company project.
 ```
 
+
+## assets/fonts/archivo-expanded.woff2
+
+Archivo (Omnibus-Type), SIL OFL 1.1, xem `assets/fonts/OFL-Archivo.txt`. Bản rút gọn độ rộng 112, độ đậm 500–900, gồm đủ chữ tiếng Việt. Dùng cho tiêu đề.
