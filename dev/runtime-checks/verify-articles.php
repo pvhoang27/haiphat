@@ -14,6 +14,7 @@ try {
     $created = array($match, $draft);
     $ids = hpv_related_article_ids('Bạt kiểm thử');
     hpv_article_assert($ids[0] === $match && count($ids) === 3 && !in_array($draft, $ids, true), 'Matching old article first, newest fill the rest, drafts excluded');
+    hpv_article_assert(apply_filters('post_thumbnail_size', 'hpv-card', $match) === 'large' && apply_filters('post_thumbnail_size', 'hpv-wide', $match) === 'full' && apply_filters('post_thumbnail_size', 'hpv-card', $home->ID) === 'hpv-card', 'Article covers use uncropped files, other content is unchanged');
     hpv_article_assert(!in_array($match, hpv_related_article_ids(''), true), 'Without a subject only the newest articles are listed');
 
     delete_option('hpv_article_listing_v1'); update_option('page_for_posts', 0);

@@ -79,3 +79,13 @@ function hpv_fix_article_times() {
     update_option('hpv_article_times_v1', 1, false);
     return true;
 }
+
+/**
+ * Article covers carry a logo and a title, so they must never use a pre-cropped file.
+ * The frame (1200x630, the Facebook/Zalo share size) is set in refresh.css.
+ */
+function hpv_article_cover_size($size, $post_id) {
+    if (!in_array($size, array('hpv-card', 'hpv-wide'), true) || get_post_type($post_id) !== 'post') { return $size; }
+    return $size === 'hpv-card' ? 'large' : 'full';
+}
+add_filter('post_thumbnail_size', 'hpv_article_cover_size', 10, 2);

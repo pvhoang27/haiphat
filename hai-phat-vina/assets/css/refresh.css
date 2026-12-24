@@ -522,3 +522,25 @@ body .hpv-product-single > .wp-block-post-content { margin-top: clamp(40px, 5vw,
 
 /* Articles below a product or catalogue. */
 body .hpv-related-articles h2.wp-block-heading { margin-bottom: 32px; }
+
+/* Article covers are 1200x630 with a logo and a title: show the whole picture. */
+body .wp-block-post.type-post .hpv-card .wp-block-post-featured-image { aspect-ratio: 1200 / 630; }
+body.single-post .hpv-editorial-single .wp-block-post-featured-image img { aspect-ratio: 1200 / 630 !important; }
+@media (min-width: 782px) {
+  .wp-site-blocks li.type-post:only-child > .hpv-card { min-height: clamp(220px, 27vw, 340px); }
+  .wp-site-blocks li.type-post:only-child > .hpv-card > .wp-block-post-featured-image { inset: 50% auto auto 0; aspect-ratio: 1200 / 630; transform: translateY(-50%); }
+}
+
+/* Tables pasted into articles carry inline min-width, padding and font size. Fit them on phones;
+   tables with five or more columns keep a readable width and scroll sideways. */
+@media (max-width: 781px) {
+  body .hpv-page-content table:not(:has(tr > :nth-child(5))) { width: 100% !important; min-width: 0 !important; font-size: 15px !important; line-height: 1.5; }
+  body .hpv-page-content table:not(:has(tr > :nth-child(5))) :is(th, td) { min-width: 0 !important; padding: 10px 8px !important; white-space: normal !important; overflow-wrap: break-word; }
+  body .hpv-page-content table:has(tr > :nth-child(5)) { display: block; max-width: 100%; min-width: 0 !important; overflow-x: auto; }
+  body .hpv-page-content table:has(tr > :nth-child(5)) :is(th, td) { min-width: 110px; }
+}
+@media (max-width: 480px) {
+  body .hpv-page-content table:not(:has(tr > :nth-child(4))) { font-size: 14.5px !important; }
+  body .hpv-page-content table:has(tr > :nth-child(4)):not(:has(tr > :nth-child(5))) { font-size: 13.5px !important; }
+  body .hpv-page-content table:has(tr > :nth-child(4)):not(:has(tr > :nth-child(5))) :is(th, td) { padding: 9px 6px !important; }
+}
